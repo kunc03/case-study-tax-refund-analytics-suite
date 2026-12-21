@@ -3,14 +3,30 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Clean-room architecture case study and reference implementation for a multi-step QR tax-refund claim engine and financial risk analytics pipeline.",
+  "description": "VortexPay Tax & Risk Suite — Multi-Step QR Tax-Refund Claim Engine, Investment Risk Analytics Dashboard & Interactive 3D Spatial Showcase with Local Dummy Backend.",
   "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "node --experimental-strip-types server/index.ts",
+    "dev:client": "vite --port 5175",
+    "build": "vite build",
+    "start": "node --experimental-strip-types server/index.ts",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
   "devDependencies": {
-    "@types/node": "^22.10.0",
-    "typescript": "^5.8.0"
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
   },
   "engines": {
     "node": ">=22.6.0"

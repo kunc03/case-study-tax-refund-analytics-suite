@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="48" viewBox="0 0 250 48" fill="none">
+  <rect x="3" y="3" width="42" height="42" rx="12" fill="#0F172A"/>
+  <path d="M14 16L24 34L34 16" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="14.5" r="3" fill="#10B981"/>
+  <text x="54" y="23" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#0F172A">VortexPay</text>
+  <text x="138" y="23" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0284C7">SUITE</text>
+  <text x="54" y="37" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#64748B">Duty-Free QR &amp; Risk Analytics</text>
+</svg>

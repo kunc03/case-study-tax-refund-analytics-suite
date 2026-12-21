@@ -1,64 +1,39 @@
-# Tax-Refund QR App, Risk Analytics & 3D Interactive Suite
+# VortexPay Tax & Risk Suite — Duty-Free QR Claims, Risk Analytics & 3D Spatial Telemetry
 
-> **Architecture Case Study & Clean-Room Reference Implementation**  
-> **NDA Notice:** This repository contains a clean-room reference implementation and architectural documentation written from scratch to illustrate multi-step QR tax-refund claim validation and deterministic investment risk analytics. No proprietary retail/financial client code or production datasets are included.
-
----
-
-## Context & Engineering Problem
-
-This suite covers three specialized frontend/full-stack application domains:
-1. **Tourist Tax-Refund QR Claim Flow (Next.js + Motion/GSAP + `@zxing/browser`):** Multi-step mobile receipt scanning with strict step validation gates, minimum spend threshold checks, and payout estimation.
-2. **Investment Risk Analytics Dashboard (Nuxt.js + PrimeVue + Chart.js + jsPDF):** Reproducible portfolio performance and downside risk computation (volatility, max drawdown, Sharpe ratio) feeding tables, charts, and PDF exports.
-3. **Interactive 3D Portfolio & Offline PWA Showcases:** Asset caching strategies and WebGL scene optimization.
+> **Production Architecture Case Study & Runnable Local Full-Stack Demo**  
+> **NDA Notice:** All proprietary client identifiers, institutional fund records, merchant contracts, and personal data have been stripped and anonymized under **VortexPay Tax & Risk Suite** (`suite.vortexpay-demo.example`), backed by a **local synthetic Node dummy backend**.
 
 ---
 
-## Reference System Architecture
+## Context & Core Capabilities
 
-```mermaid
-flowchart LR
-  subgraph TaxRefund["Tourist Tax-Refund Flow (Next.js + Zustand + Zod)"]
-    QR["QR Receipt Scanner"]
-    GATE["Multi-Step Validation Gate"]
-    CALC["Tax Tier & Fee Calculator"]
-  end
-
-  subgraph Analytics["Risk Analytics Pipeline (Nuxt + Chart.js + jsPDF)"]
-    SERIES["Return Series Normalizer"]
-    RISK["Volatility / Drawdown / Sharpe Engine"]
-    PDF["Report Snapshot Exporter"]
-  end
-
-  QR --> GATE
-  GATE --> CALC
-  SERIES --> RISK
-  RISK --> PDF
-```
+1. **Duty-Free QR Refund Wizard (`src/taxRefundClaimEngine.ts` + `/api/tax-refund/*`):**
+   - Parses structured `TAXQR:v1|...` receipts, splits `8%` consumable vs `10%` general tiers, deducts a `1.5%` clearing fee, enforces the `>= 5,000 JPY` minimum spend & `<= 90-day` window, and guards multi-step transitions (`scan_receipts -> passport_details -> payout_method -> review_confirm -> submitted`).
+2. **Institutional Portfolio Risk Analytics (`src/riskAnalyticsEngine.ts` + `/api/analytics/*`):**
+   - Computes deterministic cumulative return %, annualized return %, annualized volatility %, maximum drawdown %, and **Sharpe ratio** over daily return series or live custom scenarios, visualized via SVG NAV curves, fund allocation tables, printable snapshots, and CSV downloads.
+3. **Interactive 3D Spatial Canvas Showcase (`client/components/Spatial3DTab.tsx`):**
+   - 60fps HTML5 `<canvas>` 3D isometric wireframe & volumetric allocation visualizer supporting interactive pointer drag-orbit (`yaw`/`pitch`), camera zoom, and Day/Night starfield sky switching.
 
 ---
 
-## Repository Structure
+## Quick Start & Verification
 
-```text
-├── README.md
-├── package.json
-├── tsconfig.json
-└── src/
-    ├── types.ts                 # Receipt, refund step, and financial risk metric contracts
-    ├── taxRefundClaimEngine.ts  # QR receipt parser, threshold validator & claim wizard FSM
-    └── riskAnalyticsEngine.ts   # Cumulative return, volatility, max drawdown & Sharpe math
-└── tests/
-    └── suite.test.ts            # Deterministic unit tests for QR claims and risk metrics
-```
-
----
-
-## Running Verification Locally
-
-Requires **Node.js >= 22.6**:
+Requires **Node.js >= 22.6** and **pnpm** (or npm):
 
 ```bash
+# 1. Install dependencies
+pnpm install
+
+# 2. Run domain + dummy backend integration test suites
 npm test
+
+# 3. Verify strict TypeScript compilation across src/, server/, client/
 npm run typecheck
+
+# 4. Build Vite production bundle & start combined local server
+pnpm build
+npm start
+
+# Or launch hot-reload frontend (:5175) + backend (:4200):
+pnpm dev
 ```
